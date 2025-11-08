@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan EMI Calculator</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #2c3e50;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #3498db;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Loan EMI Calculator</h2>
+    <input type="number" id="principal" placeholder="Loan Amount (Rs)">
+    <input type="number" id="rate" placeholder="Annual Interest Rate (%)">
+    <input type="number" id="tenure" placeholder="Tenure (Years)">
+    <button onclick="calculateEMI()">Calculate EMI</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById('principal').value);
+      const annualRate = parseFloat(document.getElementById('rate').value);
+      const years = parseFloat(document.getElementById('tenure').value);
+
+      if (isNaN(P) || isNaN(annualRate) || isNaN(years) || P <= 0 || annualRate < 0 || years <= 0) {
+        document.getElementById('result').innerHTML = "⚠️ Please enter valid values.";
+        return;
+      }
+
+      const R = (annualRate / 12) / 100;
+      const N = years * 12;
+
+      let EMI;
+      if (R === 0) {
+        EMI = P / N;
+      } else {
+        EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      }
+
+      document.getElementById('result').innerHTML = 
+        `Monthly EMI: ₹ ${EMI.toFixed(2).toLocaleString()}`;
+    }
+  </script>
+
+</body>
+</html>
